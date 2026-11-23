@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Админ-панель — RISE Academy</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-gray-200">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="/" class="flex items-center gap-3 focus:outline-none focus:ring-2 focus:ring-yellow-400 rounded-xl p-1">
+        <span class="w-9 h-9 rounded-xl bg-yellow-400 text-gray-900 font-extrabold flex items-center justify-center text-sm">
+          RA
+        </span>
+        <span class="font-bold text-lg text-gray-900">RISE Academy — Админ-панель</span>
+      </a>
+
+      <a
+        href="/"
+        class="inline-flex items-center justify-center px-4 py-2 rounded-xl bg-gray-100 text-gray-800 text-sm font-semibold hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+      >
+        На главную
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-8 flex-1">
+
+    <section id="loginSection" class="max-w-md mx-auto bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm mt-8">
+      <h1 class="text-xl font-extrabold text-gray-900 mb-2">Вход в панель управления</h1>
+      <p class="text-sm text-gray-600 mb-6">Введите пароль администратора для добавления материалов.</p>
+
+      <form id="loginForm" class="space-y-4">
+        <div>
+          <label for="adminPasswordInput" class="block text-sm font-semibold text-gray-700 mb-1.5">Пароль</label>
+          <input
+            id="adminPasswordInput"
+            type="password"
+            required
+            autocomplete="current-password"
+            placeholder="Введите пароль"
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
+          />
+        </div>
+
+        <div id="loginError" class="hidden text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></div>
+
+        <button
+          id="loginSubmitBtn"
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-xl bg-yellow-400 text-gray-900 font-bold text-sm hover:bg-yellow-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400 transition"
+        >
+          Войти
+        </button>
+      </form>
+    </section>
+
+    <section id="editorSection" class="hidden bg-white border border-gray-200 rounded-2xl p-6 sm:p-8 shadow-sm">
+      <div class="flex items-center justify-between gap-4 pb-5 mb-6 border-b border-gray-100">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-gray-900">Новый материал</h1>
+          <p class="text-sm text-gray-500 mt-0.5">Заполните карточку урока, прикрепите файлы и при необходимости добавьте тест.</p>
+        </div>
+        <button
+          id="logoutBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-gray-100 text-gray-700 text-xs font-semibold hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+        >
+          Выйти
+        </button>
+      </div>
+
+      <form id="materialForm" class="space-y-6">
+        <div>
+          <label for="titleInput" class="block text-sm font-semibold text-gray-800 mb-1.5">Название *</label>
+          <input
+            id="titleInput"
+            name="title"
+            type="text"
+            required
+            placeholder="Например: Программирование гироскопа в Pybricks"
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="leagueSelect" class="block text-sm font-semibold text-gray-800 mb-1.5">Категория / Лига *</label>
+            <select
+              id="leagueSelect"
+              name="league"
+              required
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
+            >
+              <option value="FTC">FTC</option>
+              <option value="FLL">FLL</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="typeSelect" class="block text-sm font-semibold text-gray-800 mb-1.5">Подраздел *</label>
+            <select
+              id="typeSelect"
+              name="type"
+              required
+              class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
+            >
+              <option value="Уроки">Уроки</option>
+              <option value="CAD">CAD</option>
+              <option value="Код">Код</option>
+              <option value="Портфолио">Портфолио</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="descInput" class="block text-sm font-semibold text-gray-800 mb-1.5">Описание</label>
+          <textarea
+            id="descInput"
+            name="description"
+            rows="4"
+            placeholder="Подробное описание материала, задачи урока или инструкция по использованию файлов..."
+            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:border-yellow-400"
+          ></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl border border-gray-200 bg-gray-50">
+            <label for="coverInput" class="block text-sm font-semibold text-gray-800 mb-1.5">Обложка (изображение)</label>
+            <input
+              id="coverInput"
+              name="cover"
+              type="file"
+              accept="image/*"
+              class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-yellow-400 file:text-gray-900 hover:file:bg-yellow-300 focus:outline-none"
+            />
+          </div>
+
+          <div class="p-4 rounded-2xl border border-gray-200 bg-gray-50">
+            <label for="fileInput" class="block text-sm font-semibold text-gray-800 mb-1.5">Основной файл (.f3z, .pdf, .zip и др.)</label>
+            <input
+              id="fileInput"
+              name="file"
+              type="file"
+              class="block w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gray-800 file:text-white hover:file:bg-gray-900 focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-gray-900">Тест к материалу</h2>
+              <p class="text-xs text-gray-500">Пустые варианты игнорируются. Вопросы без текста или с менее чем 2 вариантами отбрасываются.</p>
+            </div>
+            <button
+              id="addQuestionBtn"
+              type="button"
+              class="px-4 py-2 rounded-xl bg-yellow-100 text-gray-900 border border-yellow-300 text-xs font-bold hover:bg-yellow-200 focus:outline-none focus:ring-2 focus:ring-yellow-400 transition"
+            >
+              + Добавить вопрос
+            </button>
+          </div>
+
+          <div id="quizBuilderContainer" class="space-y-4"></div>
+        </div>
+
+        <div id="submitStatus" class="hidden rounded-xl px-4 py-3 text-sm font-medium"></div>
+
+        <div class="pt-2">
+          <button
+            id="submitMaterialBtn"
+            type="submit"
+            class="w-full sm:w-auto px-6 py-3 rounded-xl bg-yellow-400 text-gray-900 font-extrabold text-sm hover:bg-yellow-300 disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400 transition"
+          >
+            Опубликовать материал
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script type="module">
+    let adminPassword = "";
+    let questionCounter = 0;
+
+    const loginSection = document.getElementById("loginSection");
+    const editorSection = document.getElementById("editorSection");
+    const loginForm = document.getElementById("loginForm");
+    const adminPasswordInput = document.getElementById("adminPasswordInput");
+    const loginError = document.getElementById("loginError");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    const materialForm = document.getElementById("materialForm");
+    const addQuestionBtn = document.getElementById("addQuestionBtn");
+    const quizBuilderContainer = document.getElementById("quizBuilderContainer");
+    const submitStatus = document.getElementById("submitStatus");
+    const submitMaterialBtn = document.getElementById("submitMaterialBtn");
+
+    function showStatus(message, kind) {
+      submitStatus.textContent = message;
+      submitStatus.className = "rounded-xl px-4 py-3 text-sm font-medium border ";
+      if (kind === "loading") {
+        submitStatus.className += "bg-yellow-50 text-gray-900 border-yellow-300";
+      } else if (kind === "success") {
+        submitStatus.className += "bg-green-50 text-green-800 border-green-300";
+      } else {
+        submitStatus.className += "bg-red-50 text-red-700 border-red-300";
+      }
+      submitStatus.classList.remove("hidden");
+    }
+
+    function createQuestionBlock() {
+      questionCounter += 1;
+      const uid = questionCounter;
+
+      const wrapper = document.createElement("div");
+      wrapper.className = "question-block p-4 sm:p-5 rounded-2xl border border-gray-200 bg-gray-50/70 space-y-3";
+      wrapper.dataset.uid = String(uid);
+
+      const header = document.createElement("div");
+      header.className = "flex items-center justify-between gap-2";
+
+      const label = document.createElement("span");
+      label.className = "text-xs font-bold uppercase tracking-wider text-gray-500";
+      label.textContent = "Вопрос";
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.textContent = "Удалить";
+      removeBtn.className = "text-xs font-semibold text-red-600 hover:text-red-800 px-2 py-1 rounded-lg hover:bg-red-50 focus:outline-none focus:ring-2 focus:ring-yellow-400";
+      removeBtn.addEventListener("click", () => wrapper.remove());
+
+      header.append(label, removeBtn);
+
+      const qInput = document.createElement("input");
+      qInput.type = "text";
+      qInput.placeholder = "Текст вопроса";
+      qInput.className = "question-text w-full px-3.5 py-2 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400";
+
+      const optionsList = document.createElement("div");
+      optionsList.className = "space-y-2 pt-1";
+
+      for (let i = 0; i < 4; i++) {
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2.5";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = `correct_opt_${uid}`;
+        radio.value = String(i);
+        if (i === 0) radio.checked = true;
+        radio.title = "Отметить как правильный ответ";
+        radio.className = "correct-radio w-4 h-4 text-yellow-500 focus:ring-yellow-400 border-gray-300 shrink-0";
+
+        const optInput = document.createElement("input");
+        optInput.type = "text";
+        optInput.placeholder = `Вариант ответа ${i + 1}`;
+        optInput.className = "option-text w-full px-3 py-1.5 rounded-xl border border-gray-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-yellow-400";
+
+        row.append(radio, optInput);
+        optionsList.appendChild(row);
+      }
+
+      wrapper.append(header, qInput, optionsList);
+      quizBuilderContainer.appendChild(wrapper);
+    }
+
+    function collectQuizData() {
+      const blocks = quizBuilderContainer.querySelectorAll(".question-block");
+      const questions = [];
+
+      blocks.forEach((block) => {
+        const text = block.querySelector(".question-text").value.trim();
+        if (!text) return;
+
+        const optionInputs = block.querySelectorAll(".option-text");
+        const radios = block.querySelectorAll(".correct-radio");
+
+        const options = [];
+        let correctIndex = 0;
+
+        optionInputs.forEach((input, idx) => {
+          const val = input.value.trim();
+          if (val) {
+            if (radios[idx].checked) {
+              correctIndex = options.length;
+            }
+            options.push(val);
+          }
+        });
+
+        if (options.length < 2) return;
+
+        questions.push({
+          text,
+          options,
+          correct: correctIndex,
+        });
+      });
+
+      return questions;
+    }
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const candidate = adminPasswordInput.value;
+      if (!candidate) return;
+
+      loginError.classList.add("hidden");
+      loginSubmitBtn.disabled = true;
+      loginSubmitBtn.textContent = "Проверка…";
+
+      try {
+        const res = await fetch("/api/check", {
+          method: "GET",
+          headers: {
+            "X-Admin-Password": candidate,
+          },
+        });
+
+        if (res.status === 401) {
+          loginError.textContent = "Неверный пароль администратора.";
+          loginError.classList.remove("hidden");
+          return;
+        }
+
+        if (!res.ok) {
+          throw new Error("Ошибка сервера при проверке пароля");
+        }
+
+        adminPassword = candidate;
+        adminPasswordInput.value = "";
+        loginSection.classList.add("hidden");
+        editorSection.classList.remove("hidden");
+      } catch (err) {
+        loginError.textContent = "Не удалось связаться с сервером.";
+        loginError.classList.remove("hidden");
+      } finally {
+        loginSubmitBtn.disabled = false;
+        loginSubmitBtn.textContent = "Войти";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      adminPassword = "";
+      materialForm.reset();
+      quizBuilderContainer.innerHTML = "";
+      submitStatus.classList.add("hidden");
+      editorSection.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+    });
+
+    addQuestionBtn.addEventListener("click", () => {
+      createQuestionBlock();
+    });
+
+    materialForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = new FormData();
+      formData.append("title", document.getElementById("titleInput").value.trim());
+      formData.append("league", document.getElementById("leagueSelect").value);
+      formData.append("type", document.getElementById("typeSelect").value);
+      formData.append("description", document.getElementById("descInput").value.trim());
+
+      const quizArray = collectQuizData();
+      formData.append("quiz", JSON.stringify(quizArray));
+
+      const coverFile = document.getElementById("coverInput").files[0];
+      if (coverFile) {
+        formData.append("cover", coverFile);
+      }
+
+      const mainFile = document.getElementById("fileInput").files[0];
+      if (mainFile) {
+        formData.append("file", mainFile);
+      }
+
+      submitMaterialBtn.disabled = true;
+      showStatus("Загружаю…", "loading");
+
+      try {
+        const res = await fetch("/api/materials", {
+          method: "POST",
+          headers: {
+            "X-Admin-Password": adminPassword,
+          },
+          body: formData,
+        });
+
+        const data = await res.json().catch(() => ({}));
+
+        if (!res.ok) {
+          const detail = data.detail || `Ошибка загрузки (код ${res.status})`;
+          showStatus(detail, "error");
+          return;
+        }
+
+        materialForm.reset();
+        quizBuilderContainer.innerHTML = "";
+        showStatus("Материал успешно добавлен и опубликован в каталоге.", "success");
+      } catch (err) {
+        showStatus("Сетевая ошибка при отправке данных на сервер.", "error");
+      } finally {
+        submitMaterialBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
